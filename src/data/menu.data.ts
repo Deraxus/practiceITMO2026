@@ -1,48 +1,47 @@
 import type { IMenuItem } from '@/types/menu.types'
-import { Compass, Home, Radio } from 'lucide-react'
+import { Compass, Disc3, Heart, Home, Music2, Search } from 'lucide-react'
 import { PagesConfig } from '../config/pages.config'
 
 export const MENU_ITEMS: IMenuItem[] = [
 	{
 		icon: Home,
-		name: 'Home',
+		name: 'nav.home',
 		link: PagesConfig.HOME
 	},
 	{
-		icon: Compass,
-		name: 'Discover',
-		link: PagesConfig.DISCOVER
+		icon: Search,
+		name: 'nav.search',
+		link: '/search'
 	},
 	{
-		icon: Radio,
-		name: 'Radio',
-		link: PagesConfig.RADIO
+		icon: Compass,
+		name: 'nav.discover',
+		link: '/discover'
+	},
+	{
+		icon: Music2,
+		name: 'nav.artists',
+		link: PagesConfig.ARTISTS()
+	},
+	{
+		icon: Heart,
+		name: 'nav.likedSongs',
+		link: PagesConfig.LIKED_SONGS
+	},
+	{
+		icon: Disc3,
+		name: 'nav.albums',
+		link: '/albums'
 	}
 ]
 
 export const LIBRARY_MENU_ITEMS: IMenuItem[] = [
 	{
-		name: 'Made For You',
+		name: 'nav.madeForYou',
 		link: PagesConfig.MADE_FOR_YOU
 	},
 	{
-		name: 'Recently Played',
+		name: 'nav.recentlyPlayed',
 		link: PagesConfig.RECENTLY_PLAYED
-	},
-	{
-		name: 'Liked Songs',
-		link: PagesConfig.LIKED_SONGS
-	},
-	{
-		name: 'Albums',
-		link: PagesConfig.ALBUMS()
-	},
-	{
-		name: 'Artists',
-		link: PagesConfig.ARTISTS()
-	},
-	{
-		name: 'Podcasts',
-		link: PagesConfig.PODCASTS()
 	}
 ]

@@ -3,13 +3,20 @@ import { favoriteStore } from '@/store/favorite.store'
 import type { ITrack } from '@/types/track.types'
 import { transformDuration } from '@/utils/transform-duration'
 import { Heart } from 'lucide-react'
-import { AddToPlaylist } from './AddToPlaylist'
+import { observer } from 'mobx-react-lite'
+import { TrackOptionsMenu } from './TrackOptionsMenu'
 
 interface Props {
 	track: ITrack
+	trackList?: ITrack[]
+	playlistName?: string | null
 }
 
-export function Track({ track }: Props) {
+export const Track = observer(function Track({
+	track,
+	trackList,
+	playlistName
+}: Props) {
 	return (
 		<div className="border-b border-player-bg/50 py-7 flex justify-between items-center last:border-0">
 			<TrackInfo
@@ -17,6 +24,7 @@ export function Track({ track }: Props) {
 				subTitle={transformDuration(track.duration)}
 				image={track.cover}
 				track={track}
+				trackList={trackList}
 			/>
 
 			<div className="flex items-center gap-4">
@@ -34,8 +42,8 @@ export function Track({ track }: Props) {
 						}
 					/>
 				</button>
-				<AddToPlaylist track={track} />
+				<TrackOptionsMenu track={track} playlistName={playlistName} />
 			</div>
 		</div>
 	)
-}
+})
