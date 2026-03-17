@@ -69,23 +69,16 @@ server.ts                     Express entry point (port 3001)
     ├── GET  /api/subscriptions        → subscriptions.service → Prisma
     └── POST /api/subscriptions/toggle → subscriptions.service → Prisma
 
+DB_SCHEMA.md                  ER-диаграмма + таблицы + ограничения
 prisma/
-├── schema.prisma             Database schema (SQLite)
-│   ├── model User            id
-│   ├── model Artist          id, name, image, listenersCount, bio
-│   ├── model Album           id, name, cover, artistId
-│   ├── model Track           id, name, file, cover, duration, explicit, artistId, albumId
-│   ├── model Lyrics          id, trackId, lines (JSON)
-│   ├── model Playlist        id, name, image, pinned, userId
-│   ├── model PlaylistTrack   playlistId, trackId, position
-│   ├── model UserFavorite    userId, trackId
-│   └── model UserSubscription userId, artistId
+├── schema.prisma             Prisma-схема (основной источник истины для SQLite)
 │
-├── seed.ts                   DB seeding script (Last.fm API + SoundHelix audio)
-└── migrations/               SQL migration history
+├── seed.ts                   Скрипт наполнения БД (Last.fm API + SoundHelix audio)
+└── migrations/               История SQL-миграций
     ├── 20260314141038_init/
     ├── 20260314142218_add_explicit_field/
-    └── 20260314160000_add_artist_bio/
+    ├── 20260314160000_add_artist_bio/
+    └── 20260314175154_add_auth_and_listen_history/
 
 src/services/                 Prisma service functions (called by server.ts)
 ├── db.ts                     PrismaClient singleton
